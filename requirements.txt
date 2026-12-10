@@ -1,0 +1,24 @@
+# ===== 服务运行必需 =====
+# 注意:PyTorch 需先单独安装 CUDA 版(服务实时检测必需 GPU),见 docs/TESTING_GUIDE.md 第 2 节:
+#   pip install torch==2.11.0+cu128 torchvision==0.26.0+cu128 --index-url https://download.pytorch.org/whl/cu128
+# 然后再执行: pip install -r requirements.txt
+# 若只有 CPU: pip install torch torchvision 后安装本文件即可(检测会慢,仅调试用)
+
+ultralytics>=8.4.0          # YOLO Pose / 物体检测 / ByteTrack 多人跟踪
+opencv-python-headless>=4.10.0
+numpy>=1.26.0
+pandas>=2.0.0
+lapx>=0.5.10                # ByteTrack 依赖(lap)
+nvidia-ml-py>=12.0.0        # ultralytics 依赖
+
+# ===== 心理模块(OpenFace 视觉 + 音频) =====
+librosa>=0.10.0             # MFCCs 64 维 / F0_std 基频提取
+soundfile>=0.12.0           # librosa 读 wav
+# 音频拆轨依赖系统 ffmpeg(Windows 下 anaconda 自带;服务器需 apt install ffmpeg)
+# 人脸特征依赖 OpenFace 预编译包,见 docs/ 说明(tools/openface/extracted/)
+
+# ===== 数据工具/训练/文档生成(按需) =====
+# python-docx>=1.2.0
+# openpyxl>=3.1.5
+# scikit-learn>=1.4.0
+# matplotlib>=3.8.0

@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+models/
+data/
+events/
+fall_risk/
+*.mp4
+*.avi
+*.log
